@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NestJS Basic Frontend</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>NestJS Demo UI</h1>
+    <div class="topbar-actions">
+      <button id="btnLogout" type="button">Logout</button>
+      <a href="/api/docs" target="_blank" rel="noreferrer">Swagger</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card" id="loginCard">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label>Email</label>
+        <input id="loginEmail" type="email" required value="admin@gmail.com" />
+        <label>Password</label>
+        <input id="loginPassword" type="password" required value="123456" />
+        <button type="submit">Sign in</button>
+      </form>
+      <pre id="loginResult">Not logged in</pre>
+    </section>
+
+    <section class="card" id="dashboardCard">
+      <h2>Dashboard</h2>
+      <div id="dashboardStats" class="stats">No data</div>
+      <h3>Recent Users</h3>
+      <ul id="recentUsers"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Create User</h2>
+      <form id="createUserForm">
+        <label>Email</label>
+        <input id="userEmail" type="email" required />
+        <label>Password</label>
+        <input id="userPassword" type="password" required />
+        <label>Full name</label>
+        <input id="userFullName" type="text" required />
+        <label>Role</label>
+        <input id="userRole" type="text" placeholder="developer" />
+        <button type="submit">Create</button>
+      </form>
+      <pre id="createResult"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Users</h2>
+      <div class="users-controls">
+        <button id="btnRefreshUsers" type="button">Refresh</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Full name</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody id="usersTbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
